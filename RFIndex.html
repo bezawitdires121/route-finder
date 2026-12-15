@@ -657,7 +657,7 @@ f
     backdrop-filter: blur(6px);
 ">
     <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">
-        Â© 2026 Bahir Dar Intelligent Route Finder. All rights reserved.
+        &copy; 2026 Bahir Dar Intelligent Route Finder. All rights reserved.
     </div>
 
     <div style="font-size:12px; margin-bottom:6px;">
@@ -944,7 +944,7 @@ f
 
             const useLocationBtn = document.createElement('button');
             useLocationBtn.type = 'button';
-            useLocationBtn.innerHTML = 'ðŸ“ Use My Location';
+            useLocationBtn.innerHTML = '\uD83D\uDCCD Use My Location';
             useLocationBtn.style.cssText = 'font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--secondary); background: var(--surface); color: var(--secondary); cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; transition: all 0.2s;';
 
             useLocationBtn.onmouseover = () => useLocationBtn.style.background = '#eff6ff';
@@ -958,7 +958,7 @@ f
 
             useLocationBtn.addEventListener('click', () => {
                 if (!navigator.geolocation) {
-                    locationStatus.textContent = 'âŒ Geolocation not supported.';
+                    locationStatus.textContent = '\u26A0 Geolocation not supported.';
                     locationStatus.style.display = 'block';
                     locationStatus.style.color = 'var(--error-text)';
                     return;
@@ -966,7 +966,7 @@ f
 
                 locationStatus.style.display = 'block';
                 locationStatus.style.color = 'var(--secondary)';
-                locationStatus.textContent = 'ðŸ“ Locating...';
+                locationStatus.textContent = '\uD83D\uDCCD Locating...';
 
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
@@ -991,7 +991,7 @@ f
                                     startSelect.value = opt.value;
                                 }
                             });
-                            locationStatus.textContent = `ðŸ“ Nearest location: ${titleCaseName}`;
+                            locationStatus.textContent = '\uD83D\uDCCD Nearest location: ' + titleCaseName;
                         }
 
                         if (typeof map !== 'undefined') {
@@ -1041,7 +1041,7 @@ f
                         }
                     },
                     (error) => {
-                        locationStatus.textContent = 'âŒ Unable to retrieve location.';
+                        locationStatus.textContent = '\u26A0 Unable to retrieve location.';
                         locationStatus.style.color = 'var(--error-text)';
                     }
                 );
@@ -1106,7 +1106,7 @@ f
                     item.id = `step-item-${index}`;
 
                     item.innerHTML = `
-                        <div class="step-icon" id="step-icon-${index}">â—‹</div>
+                        <div class="step-icon" id="step-icon-${index}">&#9675;</div>
                         <div class="step-info">
                             <p class="step-name">${toTitleCase(node)}</p>
                             ${distanceText ? `<p class="step-distance">${distanceText}</p>` : ''}
@@ -1176,7 +1176,7 @@ f
                         const el = document.getElementById(`step-item-${i}`);
                         if (el) el.className = 'step-item';
                         const icon = document.getElementById(`step-icon-${i}`);
-                        if (icon) icon.innerHTML = 'â—‹';
+                        if (icon) icon.innerHTML = '\u25CB';
                     });
                 }
             }
@@ -1278,8 +1278,7 @@ f
                 const finalNodeName = toTitleCase(animState.pathArray[animState.pathArray.length - 1]);
                 animState.animInfoWindow.setContent(
                     `<div style="font-family:Inter;font-weight:700;color:#10b981;padding:6px;font-size:14px;">
-                        Arrived at ${finalNodeName}! ðŸ
-                    </div>`
+                        Arrived at ${finalNodeName}! \uD83C\uDFC1</div>`
                 );
                 animState.animInfoWindow.open(map, animState.movingMarker);
 
@@ -1312,7 +1311,7 @@ f
                 if (item) {
                     item.classList.add('active');
                     item.classList.remove('completed');
-                    document.getElementById(`step-icon-${index}`).innerHTML = 'â–º';
+                    document.getElementById(`step-icon-${index}`).innerHTML = '\u25B6';
                     // Scroll item into view smoothly
                     item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
@@ -1323,7 +1322,7 @@ f
                 if (item) {
                     item.classList.remove('active');
                     item.classList.add('completed');
-                    document.getElementById(`step-icon-${index}`).innerHTML = 'âœ“';
+                    document.getElementById(`step-icon-${index}`).innerHTML = '\u2713';
                 }
             }
 
@@ -1343,4 +1342,5 @@ f
 </body>
 
 </html>
+
 
