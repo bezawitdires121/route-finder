@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -657,7 +657,7 @@ f
     backdrop-filter: blur(6px);
 ">
     <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">
-        © 2026 Bahir Dar Intelligent Route Finder. All rights reserved.
+        Â© 2026 Bahir Dar Intelligent Route Finder. All rights reserved.
     </div>
 
     <div style="font-size:12px; margin-bottom:6px;">
@@ -944,7 +944,7 @@ f
 
             const useLocationBtn = document.createElement('button');
             useLocationBtn.type = 'button';
-            useLocationBtn.innerHTML = '📍 Use My Location';
+            useLocationBtn.innerHTML = 'ðŸ“ Use My Location';
             useLocationBtn.style.cssText = 'font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--secondary); background: var(--surface); color: var(--secondary); cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; transition: all 0.2s;';
 
             useLocationBtn.onmouseover = () => useLocationBtn.style.background = '#eff6ff';
@@ -958,7 +958,7 @@ f
 
             useLocationBtn.addEventListener('click', () => {
                 if (!navigator.geolocation) {
-                    locationStatus.textContent = '❌ Geolocation not supported.';
+                    locationStatus.textContent = 'âŒ Geolocation not supported.';
                     locationStatus.style.display = 'block';
                     locationStatus.style.color = 'var(--error-text)';
                     return;
@@ -966,7 +966,7 @@ f
 
                 locationStatus.style.display = 'block';
                 locationStatus.style.color = 'var(--secondary)';
-                locationStatus.textContent = '📍 Locating...';
+                locationStatus.textContent = 'ðŸ“ Locating...';
 
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
@@ -991,7 +991,7 @@ f
                                     startSelect.value = opt.value;
                                 }
                             });
-                            locationStatus.textContent = `📍 Nearest location: ${titleCaseName}`;
+                            locationStatus.textContent = `ðŸ“ Nearest location: ${titleCaseName}`;
                         }
 
                         if (typeof map !== 'undefined') {
@@ -1041,7 +1041,7 @@ f
                         }
                     },
                     (error) => {
-                        locationStatus.textContent = '❌ Unable to retrieve location.';
+                        locationStatus.textContent = 'âŒ Unable to retrieve location.';
                         locationStatus.style.color = 'var(--error-text)';
                     }
                 );
@@ -1061,7 +1061,7 @@ f
                 resetAnimationState();
 
                 try {
-                    const response = await fetch(`http://localhost:8080/route?start=${startNode}&goal=${goalNode}`);
+                    const response = await fetch(`https://route-finder-api.onrender.com/route?start=${startNode}&goal=${goalNode}`);
                     if (!response.ok) throw new Error(`Server status ${response.status}`);
 
                     const data = await response.json();
@@ -1106,7 +1106,7 @@ f
                     item.id = `step-item-${index}`;
 
                     item.innerHTML = `
-                        <div class="step-icon" id="step-icon-${index}">○</div>
+                        <div class="step-icon" id="step-icon-${index}">â—‹</div>
                         <div class="step-info">
                             <p class="step-name">${toTitleCase(node)}</p>
                             ${distanceText ? `<p class="step-distance">${distanceText}</p>` : ''}
@@ -1176,7 +1176,7 @@ f
                         const el = document.getElementById(`step-item-${i}`);
                         if (el) el.className = 'step-item';
                         const icon = document.getElementById(`step-icon-${i}`);
-                        if (icon) icon.innerHTML = '○';
+                        if (icon) icon.innerHTML = 'â—‹';
                     });
                 }
             }
@@ -1278,7 +1278,7 @@ f
                 const finalNodeName = toTitleCase(animState.pathArray[animState.pathArray.length - 1]);
                 animState.animInfoWindow.setContent(
                     `<div style="font-family:Inter;font-weight:700;color:#10b981;padding:6px;font-size:14px;">
-                        Arrived at ${finalNodeName}! 🏁
+                        Arrived at ${finalNodeName}! ðŸ
                     </div>`
                 );
                 animState.animInfoWindow.open(map, animState.movingMarker);
@@ -1312,7 +1312,7 @@ f
                 if (item) {
                     item.classList.add('active');
                     item.classList.remove('completed');
-                    document.getElementById(`step-icon-${index}`).innerHTML = '►';
+                    document.getElementById(`step-icon-${index}`).innerHTML = 'â–º';
                     // Scroll item into view smoothly
                     item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
@@ -1323,7 +1323,7 @@ f
                 if (item) {
                     item.classList.remove('active');
                     item.classList.add('completed');
-                    document.getElementById(`step-icon-${index}`).innerHTML = '✓';
+                    document.getElementById(`step-icon-${index}`).innerHTML = 'âœ“';
                 }
             }
 
