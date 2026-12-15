@@ -10,10 +10,18 @@
 
 % Starts the HTTP server on the given port
 server(Port) :-
-    http_server(http_dispatch, [port(Port)]).
+    http_server(http_dispatch, [port('0.0.0.0':Port)]).
 
-% Start server immediately when the script is loaded
-:- initialization(server(8080)).
+% Read the hosting platform's port
+main :-
+    (   getenv('PORT', PortAtom)
+    ->  atom_number(PortAtom, Port)
+    ;   Port = 8080
+    ),
+    server(Port),
+    thread_get_message(_).
+
+:- initialization(main, main).
 
 % Define the route
 :- http_handler(root(route), route_handler, []).
